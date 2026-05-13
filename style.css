@@ -1,0 +1,95 @@
+:root {
+    --color-petalo: #ffbe0b; /* Amarillo vibrante como la imagen */
+    --color-tallo: #386641;
+    --color-centro: #3d2616; /* Centro café como girasol */
+}
+
+body {
+    background: radial-gradient(circle, #1a1a1a, #000);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.titulo {
+    position: absolute;
+    top: 50px;
+    color: #fff;
+    font-family: 'Dancing Script', cursive, Arial;
+    text-shadow: 0 0 15px #ffbe0b;
+    z-index: 100;
+}
+
+.flowers {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Base de las flores */
+.flower {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+}
+
+/* Inclinación de las flores para hacer el ramo */
+.flower--1 { transform: scale(1); } /* Centro */
+.flower--2 { transform: rotate(-15deg) scale(0.9); left: -80px; } /* Izquierda */
+.flower--3 { transform: rotate(15deg) scale(0.9); right: -80px; } /* Derecha */
+
+.flower__line {
+    width: 1.2vmin;
+    height: 45vmin;
+    background-image: linear-gradient(to top, #132a13, var(--color-tallo));
+    border-radius: 2vmin;
+}
+
+.flower__leafs {
+    position: relative;
+    animation: florecer 2s ease-out forwards;
+}
+
+.flower__leaf {
+    position: absolute;
+    width: 8vmin;
+    height: 12vmin;
+    background-color: var(--color-petalo);
+    border-radius: 50% 50% 10% 10%;
+    bottom: 44vmin;
+    left: 50%;
+    transform-origin: bottom center;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Generando 6 pétalos por flor */
+.flower__leaf:nth-child(1) { transform: translateX(-50%) rotate(0deg); }
+.flower__leaf:nth-child(2) { transform: translateX(-50%) rotate(60deg); }
+.flower__leaf:nth-child(3) { transform: translateX(-50%) rotate(120deg); }
+.flower__leaf:nth-child(4) { transform: translateX(-50%) rotate(180deg); }
+.flower__leaf:nth-child(5) { transform: translateX(-50%) rotate(240deg); }
+.flower__leaf:nth-child(6) { transform: translateX(-50%) rotate(300deg); }
+
+.flower__white-circle {
+    position: absolute;
+    width: 5vmin;
+    height: 5vmin;
+    background-color: var(--color-centro);
+    border-radius: 50%;
+    bottom: 47.5vmin;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+@keyframes florecer {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

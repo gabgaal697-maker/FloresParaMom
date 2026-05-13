@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Esta línea es CRUCIAL para que el celular no se vea pequeño o descentrado -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ramo para Mamá</title>
+    <style>
+        :root {
+            --color-petalo: #ffbe0b;
+            --color-tallo: #386641;
+            --color-centro: #3d2616;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a1a1a, #000);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            touch-action: manipulation; /* Mejora el toque en móviles */
+        }
+
+        .titulo {
+            position: absolute;
+            top: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px #ffbe0b;
+            z-index: 100;
+            text-align: center;
+            width: 90%; /* Ajustado para pantallas angostas */
+            font-size: 1.4rem;
+        }
+
+        .instructions {
+            position: absolute;
+            top: 80px;
+            color: #aaa;
+            font-size: 0.7rem;
+            z-index: 100;
+        }
+
+        /* Contenedor del ramo adaptable */
+        .bouquet {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 70vh; /* Usa el 70% de la altura de la pantalla del celular */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: bottom center;
+        }
+
+        /* Ajustes de posición para celular */
+        .f1 { transform: scale(0.9); z-index: 10; } 
+        .f2 { transform: rotate(-15deg) scale(0.8); margin-left: -120px; z-index: 8; } 
+        .f3 { transform: rotate(15deg) scale(0.8); margin-right: -120px; z-index: 8; } 
+        .f4 { transform: rotate(-30deg) scale(0.7); margin-left: -220px; z-index: 5; } 
+        .f5 { transform: rotate(30deg) scale(0.7); margin-right: -220px; z-index: 5; }
+
+        .line {
+            width: 8px; /* Tallo más fino para celular */
+            height: 250px;
+            background-image: linear-gradient(to top, #132a13, var(--color-tallo));
+            border-radius: 10px;
+        }
+
+        .f4 .line, .f5 .line { height: 200px; }
+
+        .head {
+            position: absolute;
+            top: -25px;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: florecer 2s ease-out forwards;
+        }
+
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 60px;
+            background-color: var(--color-petalo);
+            border-radius: 50% 50% 10% 10%;
+            transform-origin: bottom center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            bottom: 40px;
+        }
+
+        /* Pétalos */
+        .p1 { transform: rotate(0deg); }
+        .p2 { transform: rotate(45deg); }
+        .p3 { transform: rotate(90deg); }
+        .p4 { transform: rotate(135deg); }
+        .p5 { transform: rotate(180deg); }
+        .p6 { transform: rotate(225deg); }
+        .p7 { transform: rotate(270deg); }
+        .p8 { transform: rotate(315deg); }
+
+        .center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--color-centro);
+            border-radius: 50%;
+            z-index: 20;
+            border: 2px solid #5e3c25;
+            bottom: 38px;
+        }
+
+        @keyframes florecer {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="titulo">¡Flores eternas para Mamá! ❤️</h1>
+    <p class="instructions">(Toca para la música)</p>
+
+    <div class="bouquet">
+        <div class="flower f1"><div class="head"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="center"></div></div><div class="line"></div></div>
+        <div class="flower f2"><div class="head"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="center"></div></div><div class="line"></div></div>
+        <div class="flower f3"><div class="head"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="center"></div></div><div class="line"></div></div>
+        <div class="flower f4"><div class="head"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="center"></div></div><div class="line"></div></div>
+        <div class="flower f5"><div class="head"><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="center"></div></div><div class="line"></div></div>
+    </div>
+
+    <!-- AUDIO: Usando el nombre de tu archivo de la imagen anterior -->
+    <audio id="audio" loop>
+        <source src="aud.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        window.addEventListener('click', () => {
+            const audio = document.getElementById('audio');
+            audio.play();
+            document.querySelector('.instructions').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
